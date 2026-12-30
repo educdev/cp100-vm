@@ -1,6 +1,7 @@
 # Documentação Oficial — Arquitetura CP100 (v1.0)
 **CPU Virtual de 16/24 bits + Assembler Oficial**
-
+## . Assembler Download
+**https://gofile.io/d/RgId4fr4**
 ---
 
 ## 1. Como Compilar e Executar (CLI)
@@ -115,5 +116,3 @@ A CPU possui **7 registradores de 16 bits** mapeados para o programador:
   * Caractere ASCII: `'A'`, `'#'`
 * **Labels:** Declarados com `nome:` em linha própria e referenciados pelo nome em saltos (`JMP nome`) ou carregamentos (`MOV POL, nome`).
 * **Diretiva `DB`:** Grava bytes ou strings diretas na ROM (`DB 0xFF`, `DB 'A'`, `DB "HELLO WORLD"`).
-## 6. Assembler Download
-**https://gofile.io/d/RgId4fr4**
