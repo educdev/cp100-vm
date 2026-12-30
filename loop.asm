@@ -1,0 +1,11 @@
+MOV POH, 0x0008
+MOV POL, 0
+
+loop:
+STB '#'
+ADD POL, 1
+CMP POL, 50
+JNE loop
+
+VSYNC
+HLT
