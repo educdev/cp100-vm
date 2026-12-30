@@ -1,9 +1,27 @@
 # Documentação Oficial — Arquitetura CP100 (v1.0)
-**CPU Virtual de 16/24 bits + Assembler Oficial (`CP100 ASSEMBLER`)**
+**CPU Virtual de 16/24 bits + Assembler Oficial**
 
 ---
 
-## 1. Visão Geral do Hardware
+## 1. Como Compilar e Executar (CLI)
+
+Tanto o Assembler quanto a VM operam diretamente via linha de comando recebendo o arquivo como argumento:
+
+### 1. Compilar um código Assembly (`.asm`)
+```bash
+./cp100asm programa.asm
+```
+* Lê o arquivo fonte passado no argumento (`programa.asm`) e gera o binário **`rom.bin`** no diretório atual.
+
+### 2. Executar o binário na VM (`./papiro`)
+```bash
+./papiro rom.bin
+```
+* Carrega o arquivo binário informado (`rom.bin`) na memória a partir de `0x00000` e inicia a execução da CPU.
+
+---
+
+## 2. Visão Geral do Hardware
 * **Memória RAM Total:** `1 MB` (`0x00000` até `0xFFFFF` — endereçamento de 24 bits, Little-Endian)
 * **VRAM (Memória de Vídeo):** `0x80000` até `0x80ABE`
   * **Resolução Texto:** `50` colunas × `55` linhas (`2.750` bytes, 1 byte ASCII por célula)
@@ -12,7 +30,7 @@
 
 ---
 
-## 2. Registradores
+## 3. Registradores
 A CPU possui **7 registradores de 16 bits** mapeados para o programador:
 
 | Registrador | Código (3 bits) | Função / Observação |
@@ -34,7 +52,7 @@ A CPU possui **7 registradores de 16 bits** mapeados para o programador:
 
 ---
 
-## 3. Conjunto de Instruções (ISA)
+## 4. Conjunto de Instruções (ISA)
 
 ### A. Movimentação e Aritmética (2 bits superiores: `01`, `10`, `11`)
 | Sintaxe | Tamanho | Descrição |
@@ -84,30 +102,16 @@ A CPU possui **7 registradores de 16 bits** mapeados para o programador:
 | `HLT` | `16` | 1 byte | Para a execução da CPU (`HLT = 1`). |
 | `KEY REG` | `28` | 2 bytes | Lê a próxima tecla pressionada (Raylib `GetKeyPressed()`) em `REG`. |
 | `KDW REG` | `29` | 2 bytes | Checa se a tecla com código em `REG` está pressionada (`1` = sim, `0` = não). |
-| `VSYNC` | `30` | 1 byte | Pausa a CPU até a renderização do próximo frame (60 FPS). |
+| `VSYNC` | `30` | 1 byte | Sinaliza à VM que o frame na VRAM está pronto para ser desenhado na tela e aguarda o próximo ciclo de quadro (60 FPS). |
 
 ---
 
-## 4. Como Usar o Assembler e a VM
-
-### Compilando Assembly para Binário (`CP100 ASSEMBLER`)
-Passe o arquivo fonte em Assembly como argumento na linha de comando:
-```bash
-./"CP100 ASSEMBLER" seu_programa.asm
-```
-* **Saída gerada:** `rom.bin` (carregada na RAM a partir de `0x00000`).
-
-### Executando na Máquina Virtual (`papiro`)
-Com o `rom.bin` gerado no diretório esperado pela VM:
-```bash
-./papiro
-```
-
-### Sintaxe Suportada no Assembly
+## 5. Sintaxe do Assembler (`CP100 ASSEMBLER`)
+* **Entrada via CLI:** `./cp100asm <arquivo.asm>` → **Saída:** `rom.bin`
 * **Formatos numéricos aceitos:**
   * Decimal: `50`, `2750`
   * Hexadecimal: `0x3A20`, `0xFF`
   * Binário: `0b1010`
   * Caractere ASCII: `'A'`, `'#'`
-* **Labels:** Declarados com `nome:` em linha própria e referenciados pelo nome em saltos (`JMP nome`) ou carregamentos de 16 bits (`MOV POL, nome`).
-* **Diretiva `DB`:** Grava bytes literais ou strings ASCII diretamente na ROM (`DB 0xFF`, `DB 'A'`, `DB "HELLO WORLD"`).
+* **Labels:** Declarados com `nome:` em linha própria e referenciados pelo nome em saltos (`JMP nome`) ou carregamentos (`MOV POL, nome`).
+* **Diretiva `DB`:** Grava bytes ou strings diretas na ROM (`DB 0xFF`, `DB 'A'`, `DB "HELLO WORLD"`).
