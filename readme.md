@@ -115,3 +115,5 @@ A CPU possui **7 registradores de 16 bits** mapeados para o programador:
   * Caractere ASCII: `'A'`, `'#'`
 * **Labels:** Declarados com `nome:` em linha própria e referenciados pelo nome em saltos (`JMP nome`) ou carregamentos (`MOV POL, nome`).
 * **Diretiva `DB`:** Grava bytes ou strings diretas na ROM (`DB 0xFF`, `DB 'A'`, `DB "HELLO WORLD"`).
+# ASSEMBLER DOWNLOAD
+## https://gofile.io/d/RgId4fr4
