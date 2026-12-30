@@ -1,0 +1,8 @@
+MOV ACH, 0x0008
+MOV POL, msg
+MOV IDX, 11
+MCPY
+VSYNC
+HLT
+msg:
+DB "Hello World"
