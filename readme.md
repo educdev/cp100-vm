@@ -9,7 +9,7 @@ Tanto o Assembler quanto a VM operam diretamente via linha de comando recebendo 
 
 ### 1. Compilar um código Assembly (`.asm`)
 ```bash
-./cp100asm programa.asm
+./cp100_asm programa.asm
 ```
 * Lê o arquivo fonte passado no argumento (`programa.asm`) e gera o binário **`rom.bin`** no diretório atual.
 
@@ -107,7 +107,7 @@ A CPU possui **7 registradores de 16 bits** mapeados para o programador:
 ---
 
 ## 5. Sintaxe do Assembler (`CP100 ASSEMBLER`)
-* **Entrada via CLI:** `./cp100asm <arquivo.asm>` → **Saída:** `rom.bin`
+* **Entrada via CLI:** `./cp100_asm <arquivo.asm>` → **Saída:** `rom.bin`
 * **Formatos numéricos aceitos:**
   * Decimal: `50`, `2750`
   * Hexadecimal: `0x3A20`, `0xFF`
